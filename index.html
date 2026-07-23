@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spectrum Advancement Tech Tree</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- UI Overlay -->
+    <div class="ui-overlay">
+        <div class="ui-panel">
+            <h1>Spectrum Advancement Tech Tree</h1>
+            <div class="stats" id="statsDisplay">Loading…</div>
+            <div class="controls">
+                <label class="toggle-container">
+                    <input type="checkbox" id="toggleHidden" checked />
+                    Show Hidden
+                </label>
+                <div class="search-wrapper">
+                    <input type="text" id="searchInput" placeholder="Search title, ID, or desc…" />
+                    <div class="search-dropdown" id="searchDropdown"></div>
+                </div>
+                <button class="btn" id="recenterBtn">⟲ Recenter</button>
+                <!-- NEW: Save & Load buttons -->
+                <button class="btn" id="saveBtn">💾 Save Progress</button>
+                <button class="btn" id="loadBtn">📂 Load Progress</button>
+                <button class="btn btn-danger" id="resetProgressBtn">✕ Reset Progress</button>
+                <!-- hidden file input for loading -->
+                <input type="file" id="fileInput" accept=".json" style="display:none" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Viewport -->
+    <div class="viewport" id="viewport">
+        <div class="canvas-layer" id="canvasLayer">
+            <svg class="svg-layer" id="svgLayer"></svg>
+            <div class="node-layer" id="nodeLayer"></div>
+        </div>
+    </div>
+
+    <!-- Toast for feedback -->
+    <div class="save-toast" id="saveToast">✓ Progress saved</div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
